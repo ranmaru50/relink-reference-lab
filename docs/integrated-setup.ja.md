@@ -29,7 +29,7 @@ sudo ./scripts/setup-linux.sh
 | Lab data | `/var/lib/relink-reference-lab` |
 | Lab application | `setup-linux.sh`を実行したclone |
 
-スクリプトは必要なAPTパッケージだけを導入し、外部の公式`relink-resolver`をcommit `b790ac9770975b39b488a104125dc6510e1f54bf`へ固定して取得します。ResolverとLabのComposer production依存関係、Runtime 0.2.0、両SQLite、2つのApache HTTPS VirtualHost、サンプルACTIVE Anchorを順に構成します。Resolver sourceをLabへコピーせず、SQLiteをDocumentRoot外に保ちます。
+スクリプトは必要なAPTパッケージだけを導入し、外部の公式`relink-resolver`をcommit `26b05a9162f72f99c585b4e67050098d4ba3bf5e`へ固定して取得します。ResolverとLabのComposer production依存関係、Runtime 0.3.0、両SQLite、2つのApache HTTPS VirtualHost、サンプルACTIVE Anchorを順に構成します。Resolver sourceをLabへコピーせず、SQLiteをDocumentRoot外に保ちます。
 
 既定の`local-ca` modeはVM内の`/etc/relink-reference-lab/tls`へ実験専用CAとサーバー証明書を一度だけ生成します。これは通常のWeb PKIと同等ではなく、公開利用向けではありません。VM自身の自動検証ではこのCAだけを明示的に信頼します。LANクライアントから使う場合は、完了時に表示されるhostsエントリをクライアントへ追加し、開発CAを**テスト用クライアントだけ**で信頼してください。PicoへCAを設定できない構成では、後述のpublic modeを使用します。
 
@@ -300,7 +300,7 @@ uv sync
 uv run python scripts/download_runtime.py
 ```
 
-`download_runtime.py`は、`relink-web-runtime`の`v0.2.0` Releaseからstandalone ESM assetを取得し、固定SHA-256を検証して`public/vendor/relink-web-runtime.js`へ配置します。RuntimeのソースツリーをLabの公開DocumentRootへコピーする必要はありません。
+`download_runtime.py`は、`relink-web-runtime`の`v0.3.0` Releaseからstandalone ESM assetを取得し、固定SHA-256を検証して`public/vendor/relink-web-runtime.js`へ配置します。RuntimeのソースツリーをLabの公開DocumentRootへコピーする必要はありません。
 
 ### 4.2 SQLiteとPHP実行環境を設定する
 

@@ -94,8 +94,8 @@ def test_runtime_download_is_pinned_to_verified_draft5_artifact():
     downloader = (ROOT / "scripts" / "download_runtime.py").read_text(encoding="utf-8")
     bootstrap = (ROOT / "scripts" / "setup-linux.sh").read_text(encoding="utf-8")
 
-    assert "v0.2.0" in downloader
+    assert "v0.3.0" in downloader
     assert "releases/download/" in downloader
     assert "relink-web-runtime.js" in downloader
-    assert "1246cd717cc17d1c4c20583f4b3558703d91d30788ce06d09f4bb9e3b5b008fb" in downloader
-    assert "1246cd717cc17d1c4c20583f4b3558703d91d30788ce06d09f4bb9e3b5b008fb" in bootstrap
+    assert "164f2b30950ccacd87adbe5fac0d28b35782cbc01cce3490eb43f162adca22cd" in downloader
+    assert "164f2b30950ccacd87adbe5fac0d28b35782cbc01cce3490eb43f162adca22cd" in bootstrap

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolver L2 verification | RELink Reference Lab</title>
+</head>
+<body>
+<main>
+  <h1>Resolver L2 の検証 / Resolver L2 verification</h1>
+  <p>運用者が設定した別の Anchor を検証します。文書・機器の読み込みや操作は行いません。</p>
+  <p>The verifier uses an operator-configured Anchor. It does not load or operate the device.</p>
+  <label for="l2-mode">検証範囲 / Mode</label>
+  <select id="l2-mode">
+    <option value="statement-only">署名付き案内 / Signed statement</option>
+    <option value="l1-bound">元の 303 も照合 / Also check the original 303</option>
+  </select>
+  <button type="button" id="l2-verify">検証 / Verify</button>
+  <pre id="l2-result" role="status" aria-live="polite"></pre>
+  <p>元の 303 をブラウザで観測できない場合は UNVERIFIED になります。</p>
+  <p><a href="./">Reference Lab (L1)</a></p>
+</main>
+<script type="module" src="./l2.js"></script>
+</body>
+</html>

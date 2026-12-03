@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: "22"
           cache: pnpm
-      - name: Download and verify the pinned Runtime 0.2.0 artifact
+      - name: Download and verify the pinned Runtime 0.3.0 artifact
         run: python scripts/download_runtime.py
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
@@ -142,3 +142,27 @@ jobs:
             'https://lab.relink.test/device/commands?device_id=pico2w-01')"
           test "$api_status" = 403
           test "$device_status" = 403
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify the signed L2 fixture with the released Runtime
+        env:
+          NODE_EXTRA_CA_CERTS: /tmp/relink-public-acceptance/ca.crt
+          RELINK_LAB_L2_CI_CONFIG: /tmp/relink-lab-l2-ci.json
+        run: |
+          set -euo pipefail
+          db=/var/lib/relink-resolver/l2-preview-ci.sqlite
+          sudo env GITHUB_ACTIONS=true php tests/seed-l2-ci.php /opt/relink/relink-resolver "$db" > "$RELINK_LAB_L2_CI_CONFIG"
+          sudo chown www-data:www-data "$db"
+          sudo chmod 0660 "$db"
+          sudo sed -i "s|/var/lib/relink-resolver/resolver.sqlite|$db|" /etc/apache2/sites-available/relink-resolver.conf
+          sudo apache2ctl configtest
+          sudo systemctl restart apache2
+          python3 scripts/download_runtime.py
+          pnpm exec vitest run tests/l2-live.test.js

@@ -29,7 +29,7 @@ sudo ./scripts/setup-linux.sh
 | Lab data | `/var/lib/relink-reference-lab` |
 | Lab application | the clone containing `setup-linux.sh` |
 
-The script installs only the required APT packages and acquires the official external `relink-resolver` checkout pinned to commit `b790ac9770975b39b488a104125dc6510e1f54bf`. It then configures production Composer dependencies for Resolver and Lab, Runtime 0.2.0, both SQLite stores, two Apache HTTPS VirtualHosts, and the sample ACTIVE Anchor. Resolver source is not copied into the Lab and both databases remain outside DocumentRoot.
+The script installs only the required APT packages and acquires the official external `relink-resolver` checkout pinned to commit `26b05a9162f72f99c585b4e67050098d4ba3bf5e`. It then configures production Composer dependencies for Resolver and Lab, Runtime 0.3.0, both SQLite stores, two Apache HTTPS VirtualHosts, and the sample ACTIVE Anchor. Resolver source is not copied into the Lab and both databases remain outside DocumentRoot.
 
 The default `local-ca` mode creates a development-only CA and server certificate once under `/etc/relink-reference-lab/tls`. This is not equivalent to normal Web PKI and is not for public deployment. Automated checks on the VM explicitly trust only that CA. For LAN clients, add the hosts entry printed at completion and trust the development CA on test clients only. Use public mode when the Pico environment cannot be configured to trust this CA.
 
@@ -253,7 +253,7 @@ uv sync
 uv run python scripts/download_runtime.py
 ```
 
-The download script obtains the standalone ESM asset from the pinned `relink-web-runtime` `v0.2.0` Release, verifies its SHA-256 digest, and writes `public/vendor/relink-web-runtime.js`. Do not copy the Runtime source tree into the public DocumentRoot.
+The download script obtains the standalone ESM asset from the pinned `relink-web-runtime` `v0.3.0` Release, verifies its SHA-256 digest, and writes `public/vendor/relink-web-runtime.js`. Do not copy the Runtime source tree into the public DocumentRoot.
 
 ### SQLite and PHP
 

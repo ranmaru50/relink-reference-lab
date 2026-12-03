@@ -8,13 +8,13 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-# Runtime v0.2.0 standalone ESM Release asset と SHA-256 ダイジェスト。
-RUNTIME_VERSION = "v0.2.0"
+# Runtime v0.3.0 standalone ESM Release asset と SHA-256 ダイジェスト。
+RUNTIME_VERSION = "v0.3.0"
 RUNTIME_URL = (
     "https://github.com/ranmaru50/relink-web-runtime/releases/download/"
     f"{RUNTIME_VERSION}/relink-web-runtime.js"
 )
-RUNTIME_SHA256 = "1246cd717cc17d1c4c20583f4b3558703d91d30788ce06d09f4bb9e3b5b008fb"
+RUNTIME_SHA256 = "164f2b30950ccacd87adbe5fac0d28b35782cbc01cce3490eb43f162adca22cd"
 OUTPUT_PATH = Path(__file__).resolve().parents[1] / "public" / "vendor" / "relink-web-runtime.js"
 
 
