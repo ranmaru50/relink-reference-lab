@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Raspberry Pi Pico 2 W を物理 Entity として、既存の RELink Resolver、AR-XML Core 0.1 Draft 5、RELink Web Runtime 0.2.0、Apache + PHP + SQLite、Pico MicroPython を接続する最小 L1 参照ラボです。
+Raspberry Pi Pico 2 W を物理 Entity として、既存の RELink Resolver、AR-XML Core 0.1 Draft 5、RELink Web Runtime 0.3.0、Apache + PHP + SQLite、Pico MicroPython を接続する最小 L1 参照ラボです。
 
 このリポジトリは `relink-web-runtime`、`relink-resolver`、`relink-testbed` の代替実装ではありません。Resolver は既存の Apache + PHP + SQLite 実装を別サービスとして再利用し、Lab は AR-XML、Web UI、Capability API、デバイス command store を提供します。
 
@@ -12,7 +12,7 @@ Raspberry Pi Pico 2 W を物理 Entity として、既存の RELink Resolver、A
 
 - Resolver Core 0.1 の L1 パス
 - 既存 Resolver による UUID → `303 See Other` → AR-XML
-- Runtime 0.2.0 による Resolver-mediated loading
+- Runtime 0.3.0 による Resolver-mediated loading
 - Draft 5 の解析・検証、共有 Interface、InterfaceUse routing
 - exact-versioned Contract/Profile fixture と Claim/適合性の独立表示
 - 最終 AR-XML URL を基準にした相対 HTTP route 解決
@@ -38,7 +38,7 @@ existing relink-resolver (Apache + PHP + SQLite)
   ↓ 303
 Lab AR-XML (Apache static file: public/arxml/pico2w.arxml)
   ↓
-Browser + RELink Web Runtime 0.2.0
+Browser + RELink Web Runtime 0.3.0
   ↓ exact semantic identifiers
 ローカル Contract/Profile definition fixture
 
@@ -89,7 +89,7 @@ sudo ./scripts/setup-linux.sh
 
 実サーバー名は記載せず、架空の `example.com` と `192.0.2.10` を使用した公開配備例を[公開サーバー設定ガイド](docs/public-server-setup.ja.md)にまとめています。[英語版](docs/public-server-setup.md)も利用できます。実環境では自分のドメインと IP アドレスに置き換えてください。
 
-### 1. Runtime 0.2.0 を取得
+### 1. Runtime 0.3.0 を取得
 
 Runtime のソースツリーはコピーせず、固定 standalone ESM asset を SHA-256 検証付きで取得します。
 
@@ -97,7 +97,7 @@ Runtime のソースツリーはコピーせず、固定 standalone ESM asset �
 uv run python scripts/download_runtime.py
 ```
 
-取得先は `public/vendor/relink-web-runtime.js` です。取得スクリプトは `relink-web-runtime` の `v0.2.0` Release asset と SHA-256 を固定します。アセット自体は Git 管理対象外です。
+取得先は `public/vendor/relink-web-runtime.js` です。取得スクリプトは `relink-web-runtime` の `v0.3.0` Release asset と SHA-256 を固定します。アセット自体は Git 管理対象外です。
 
 ### 2. SQLite を初期化
 
@@ -211,7 +211,7 @@ uv run python scripts/apache_acceptance.py --base-url https://<lab-host>
 - [ ] Pico が文書化した Wi-Fi / テザリングへ bounded timeout 内に接続する。
 - [ ] Pico が outbound HTTPS device session を確立する。
 - [ ] Anchor URL が既存 Resolver L1 から AR-XML URL へ `303` される。
-- [ ] Web Runtime 0.2.0 の Draft 5 既定 mode で Anchor path をロードする。
+- [ ] Web Runtime 0.3.0 の Draft 5 既定 mode で Anchor path をロードする。
 - [ ] Web App に `indicator` と `controller-temperature` が表示される。
 - [ ] Profile Claim、Definition 解決、評価済み適合性を別々に確認できる。
 - [ ] load、parse、definition 解決、Profile 評価で device command が発生しない。
@@ -235,3 +235,5 @@ uv run python scripts/apache_acceptance.py --base-url https://<lab-host>
 ## 調査結果
 
 Draft 5 route、MCU 内部温度、MicroPython TLS/CA、SQLite session の観察は [docs/findings.ja.md](docs/findings.ja.md) に分類して記録しています。[英語版](docs/findings.md)も利用できます。
+
+オプトインの [Resolver L2 プレビュー](docs/l2-preview.ja.md) も参照してください。

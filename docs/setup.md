@@ -16,7 +16,7 @@ The PHP runtime serving public requests must include the PHP2Shell fixes (CVE-20
    uv run python scripts/download_runtime.py
    ```
 
-   The script downloads the standalone artifact from the upstream `relink-web-runtime` `v0.2.0` Release and verifies its SHA-256. The Draft 5 Entity references static exact-versioned definitions under `public/definitions/`.
+   The script downloads the standalone artifact from the upstream `relink-web-runtime` `v0.3.0` Release and verifies its SHA-256. The Draft 5 Entity references static exact-versioned definitions under `public/definitions/`.
 
 2. Create the database with PHP and `pdo_sqlite`:
 

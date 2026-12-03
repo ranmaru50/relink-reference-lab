@@ -2,7 +2,7 @@
 
 [日本語版](README.ja.md)
 
-This repository is a minimal L1 reference lab that connects a Raspberry Pi Pico 2 W as a physical entity with the existing RELink Resolver, AR-XML Core 0.1 Draft 5, RELink Web Runtime 0.2.0, Apache + PHP + SQLite, and Pico MicroPython.
+This repository is a minimal L1 reference lab that connects a Raspberry Pi Pico 2 W as a physical entity with the existing RELink Resolver, AR-XML Core 0.1 Draft 5, RELink Web Runtime 0.3.0, Apache + PHP + SQLite, and Pico MicroPython.
 
 This lab is not a replacement for `relink-web-runtime`, `relink-resolver`, or `relink-testbed`. It reuses the existing Apache + PHP + SQLite implementation as a separate Resolver service and provides the AR-XML fixture, Web UI, Capability API, and device command store.
 
@@ -10,7 +10,7 @@ This lab is not a replacement for `relink-web-runtime`, `relink-resolver`, or `r
 
 - The Resolver Core 0.1 L1 path.
 - UUID → `303 See Other` → AR-XML resolution by the existing Resolver.
-- Resolver-mediated loading with Web Runtime 0.2.0.
+- Resolver-mediated loading with Web Runtime 0.3.0.
 - Native Draft 5 parsing, validation, shared Interface, and InterfaceUse routing.
 - Exact-versioned Contract/Profile fixtures and separate Profile Claim/conformance display.
 - Relative HTTP route resolution based on the final AR-XML URL.
@@ -30,7 +30,7 @@ existing relink-resolver (Apache + PHP + SQLite)
   ↓ 303
 Lab AR-XML (Apache static file: public/arxml/pico2w.arxml)
   ↓
-Browser + RELink Web Runtime 0.2.0
+Browser + RELink Web Runtime 0.3.0
   ↓ exact semantic identifiers
 Local Contract/Profile definition fixtures
 
@@ -81,7 +81,7 @@ See the [integrated setup guide](docs/integrated-setup.md) for defaults, the dev
 
 See the [public server setup guide](docs/public-server-setup.md) for a fictionalized end-to-end deployment example ([日本語](docs/public-server-setup.ja.md)).
 
-### 1. Download Runtime 0.2.0
+### 1. Download Runtime 0.3.0
 
 Do not copy the Runtime source tree. Download the pinned standalone ESM asset and verify its SHA-256 digest:
 
@@ -89,7 +89,7 @@ Do not copy the Runtime source tree. Download the pinned standalone ESM asset an
 uv run python scripts/download_runtime.py
 ```
 
-The asset is written to `public/vendor/relink-web-runtime.js` and is excluded from Git. The script pins the `relink-web-runtime` `v0.2.0` Release asset and SHA-256.
+The asset is written to `public/vendor/relink-web-runtime.js` and is excluded from Git. The script pins the `relink-web-runtime` `v0.3.0` Release asset and SHA-256.
 
 ### 2. Initialize SQLite
 
@@ -201,7 +201,7 @@ The acceptance script checks static AR-XML, rewrite and input validation, OPTION
 - [ ] The Pico connects to the documented Wi-Fi or tethering within the bounded timeout.
 - [ ] The Pico establishes an outbound HTTPS device session.
 - [ ] The Anchor URL resolves through Resolver L1 to the AR-XML URL with `303`.
-- [ ] Web Runtime 0.2.0 loads the Anchor path in its default Draft 5 mode.
+- [ ] Web Runtime 0.3.0 loads the Anchor path in its default Draft 5 mode.
 - [ ] The Web UI displays `indicator` and `controller-temperature`.
 - [ ] Profile Claim, Profile Definition resolution, and evaluated conformance appear separately.
 - [ ] Loading, parsing, definition resolution, and Profile evaluation issue no device command.
@@ -225,3 +225,5 @@ The acceptance script checks static AR-XML, rewrite and input validation, OPTION
 ## Findings
 
 Observations about Draft 5 routes, internal MCU temperature, MicroPython TLS/CA behavior, and SQLite sessions are classified in [docs/findings.md](docs/findings.md) ([日本語](docs/findings.ja.md)).
+
+See the optional [Resolver L2 preview](docs/l2-preview.md).

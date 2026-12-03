@@ -52,3 +52,5 @@ review_response.md
 public/vendor/relink-web-runtime.js
 web/vendor/relink-web-runtime.js
 firmware/pico2w/config.py
+
+public/l2-config.json

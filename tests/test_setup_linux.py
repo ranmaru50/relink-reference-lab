@@ -40,7 +40,7 @@ def test_resolver_checkout_is_external_and_pinned() -> None:
     setup = SETUP_SCRIPT.read_text(encoding="utf-8")
 
     assert "https://github.com/ranmaru50/relink-resolver.git" in setup
-    assert "b790ac9770975b39b488a104125dc6510e1f54bf" in setup
+    assert "26b05a9162f72f99c585b4e67050098d4ba3bf5e" in setup
     assert 'git clone --no-checkout "${RESOLVER_REPOSITORY}"' in setup
     assert 'checkout --detach "${RESOLVER_REVISION}"' in setup
 
