@@ -6,6 +6,8 @@ This repository is a minimal L1 reference lab that connects a Raspberry Pi Pico 
 
 This lab is not a replacement for `relink-web-runtime`, `relink-resolver`, or `relink-testbed`. It reuses the existing Apache + PHP + SQLite implementation as a separate Resolver service and provides the AR-XML fixture, Web UI, Capability API, and device command store.
 
+This version also includes an opt-in, read-only [Resolver L2 preview](docs/l2-preview.md) at `/l2.html`. It uses Resolver `v0.1.0-alpha.1` and the verified Web Runtime `v0.3.0` release asset. The Pico page remains on L1/Draft 5.
+
 ## What this lab validates
 
 - The Resolver Core 0.1 L1 path.
@@ -18,7 +20,9 @@ This lab is not a replacement for `relink-web-runtime`, `relink-resolver`, or `r
 - A physical output: the Pico onboard LED.
 - A physical input: the RP2350 internal temperature reading.
 
-This lab does not claim Resolver L2 authenticity, production authorization or security, complete RELink or AR-XML conformance, automatic Runtime execution, or accurate room-temperature measurement.
+The L2 preview verifies signed Resolver data only against independent, operator-supplied trust settings. Without them it shows `UNVERIFIED` without contacting the Resolver. It does not fetch AR-XML, authorize or invoke a Capability, or establish L2 conformance. Public deployment and real-browser acceptance are separate from this release.
+
+This lab does not claim production authorization or security, complete RELink or AR-XML conformance, automatic Runtime execution, or accurate room-temperature measurement.
 
 ## Architecture
 

@@ -6,6 +6,8 @@ Raspberry Pi Pico 2 W を物理 Entity として、既存の RELink Resolver、A
 
 このリポジトリは `relink-web-runtime`、`relink-resolver`、`relink-testbed` の代替実装ではありません。Resolver は既存の Apache + PHP + SQLite 実装を別サービスとして再利用し、Lab は AR-XML、Web UI、Capability API、デバイス command store を提供します。
 
+この版には、任意で有効にする読み取り専用の [Resolver L2 プレビュー](docs/l2-preview.ja.md)（`/l2.html`）も含まれます。Resolver `v0.1.0-alpha.1` と照合済みの Web Runtime `v0.3.0` 配布物を使用し、Pico の画面は L1/Draft 5 のままです。
+
 ## このラボで検証するもの
 
 このラボで検証するもの:
@@ -20,9 +22,10 @@ Raspberry Pi Pico 2 W を物理 Entity として、既存の RELink Resolver、A
 - 物理出力: Pico オンボード LED
 - 物理入力: RP2350 内部温度の読み取り
 
+L2 プレビューは、運用者が独立に用意した信頼設定に基づいて Resolver の署名付きデータを検証します。未設定なら Resolver に通信せず `UNVERIFIED` と表示します。AR-XML の取得、Capability の認可・呼び出し、L2 適合性の認定は行いません。公開環境への配備と実ブラウザでの受入確認は、リリースとは別工程です。
+
 このラボが主張しないもの:
 
-- Resolver L2 の真正性、認証、認可
 - 本番 Capability authorization / security
 - RELink 全体または AR-XML 全体への完全準拠
 - Runtime による自動実行

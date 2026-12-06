@@ -25,11 +25,7 @@ on this page invokes a Capability or triggers a device command.
 
 ## Deployment acceptance
 
-`setup-linux.sh` does not enable cross-origin access on the Resolver and
-regenerates its managed VirtualHost on rerun. Do not rely on hand edits to that
-file. Use operator-managed deployment configuration to allow only the actual
-Lab HTTPS origin on Resolver L2 responses. After a rerun, confirm their
-`Access-Control-Allow-Origin` still matches that origin.
+The pinned Resolver already sends `Access-Control-Allow-Origin: *` on public responses. `setup-linux.sh` does not add a CORS override and regenerates its managed VirtualHost on rerun. If deployment policy limits L2 responses to the Lab HTTPS origin, use operator-managed settings to replace the existing header, not append another one. After a rerun, confirm the response has exactly one header with the intended value. CORS is not authorization.
 
 Before public rollout, use a real browser and inspect its network log:
 
