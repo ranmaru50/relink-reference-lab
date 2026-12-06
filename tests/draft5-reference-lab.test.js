@@ -1,5 +1,5 @@
 // tests/draft5-reference-lab.test.js
-// Runtime 0.2.0 で Draft 5 fixture と semantic Profile を実環境と同じ API で検証する。
+// Runtime 0.3.0 で Draft 5 fixture と semantic Profile を実環境と同じ API で検証する。
 
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";

@@ -12,7 +12,7 @@ existing relink-resolver (Apache + PHP + SQLite)
   ↓ 303 Location: https://lab-host/arxml/pico2w.arxml
 Apache static AR-XML
   ↓
-Browser + RELink Web Runtime 0.2.0 (AR-XML Draft 5)
+Browser + RELink Web Runtime 0.3.0 (AR-XML Draft 5)
   ↓ local exact-identity lookup
 Contract and Profile definition fixtures
   ↓ explicit RuntimeCapability.invoke()
