@@ -29,7 +29,8 @@ fclose($file);
 SqliteMigrator::migrate($db);
 $anchor = '550e8400-e29b-41d4-a716-446655440099';
 $entity = 'urn:relink:reference-lab:ci-l2-preview';
-$location = 'https://lab.relink.test/arxml/pico2w.arxml';
+// Identifier only: no live description or device Capability is bound to this CI Anchor.
+$location = 'https://lab.relink.test/ci-only/l2-description';
 $epoch = 'ci-epoch-0';
 $now = time();
 $expires = $now + 900;

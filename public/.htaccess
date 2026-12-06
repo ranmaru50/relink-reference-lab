@@ -9,6 +9,9 @@ RewriteEngine On
     <FilesMatch "\.(arxml|html|js)$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
+    <Files "l2-config.json">
+        Header always set Cache-Control "no-store"
+    </Files>
 </IfModule>
 
 RewriteRule ^api/light/state/?$ api/light-state.php [END,QSA]

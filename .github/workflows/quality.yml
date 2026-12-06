@@ -154,6 +154,7 @@ jobs:
       - name: Verify the signed L2 fixture with the released Runtime
         env:
           NODE_EXTRA_CA_CERTS: /tmp/relink-public-acceptance/ca.crt
+          RELINK_LAB_REQUIRE_L2_LIVE: "1"
           RELINK_LAB_L2_CI_CONFIG: /tmp/relink-lab-l2-ci.json
         run: |
           set -euo pipefail
@@ -161,7 +162,12 @@ jobs:
           sudo env GITHUB_ACTIONS=true php tests/seed-l2-ci.php /opt/relink/relink-resolver "$db" > "$RELINK_LAB_L2_CI_CONFIG"
           sudo chown www-data:www-data "$db"
           sudo chmod 0660 "$db"
-          sudo sed -i "s|/var/lib/relink-resolver/resolver.sqlite|$db|" /etc/apache2/sites-available/relink-resolver.conf
+          # Last job step: switch the disposable runner only after all L1 checks.
+          vhost=/etc/apache2/sites-available/relink-resolver.conf
+          test -s "$RELINK_LAB_L2_CI_CONFIG"
+          sudo grep -Fq '/var/lib/relink-resolver/resolver.sqlite' "$vhost"
+          sudo sed -i "s|/var/lib/relink-resolver/resolver.sqlite|$db|" "$vhost"
+          sudo grep -Fq "$db" "$vhost"
           sudo apache2ctl configtest
           sudo systemctl restart apache2
           python3 scripts/download_runtime.py

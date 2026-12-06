@@ -22,3 +22,22 @@ statement-only は署名付き案内を検証するだけです。l1-bound は�
 303 も照合します。通常のブラウザで Location が見えない場合は
 UNVERIFIED になり、別モードには切り替わりません。このページでは
 AR-XML の読み込みや機器の操作を行いません。
+
+## 配備時の受入確認
+
+`setup-linux.sh` は Resolver のクロスオリジン許可を追加せず、管理対象の
+VirtualHost を再実行で再生成します。そのファイルへの直接追記に頼らず、
+運用者が管理する配備設定で、実際の Lab の HTTPS オリジンだけを Resolver
+の L2 応答に許可してください。再実行後も応答の
+`Access-Control-Allow-Origin` がそのオリジンを指すことを確認します。
+
+公開配備前に、実ブラウザのネットワーク記録を見ながら確認します。
+
+1. 独立した信頼設定と専用の署名済み Anchor で `statement-only` が `VERIFIED` になる。
+2. `l1-bound` で元の 303 の Location が見えない場合、`UNVERIFIED` になり、自動でモードを切り替えない。
+3. 設定なしでは `UNVERIFIED` になり、Resolver への通信はない。
+4. どのケースでも AR-XML の取得や Capability 呼び出しがなく、既存の L1 温度表示は動作する。
+
+通常の `pnpm test` は隔離 HTTPS 用の設定がない場合、ライブ 2 件をスキップします。
+CI の Linux ジョブでは両方が必須です。CI の署名対象には実機と無関係な
+テスト専用 URL を使います。これは実機の認証や Description の検証ではありません。

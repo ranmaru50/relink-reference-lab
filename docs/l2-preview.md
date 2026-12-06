@@ -22,3 +22,23 @@ The statement-only mode verifies signed data without accessing AR-XML. The
 l1-bound mode also requires the original 303 Location; standard browser Fetch
 normally hides it, so the result is UNVERIFIED without a fallback. No button
 on this page invokes a Capability or triggers a device command.
+
+## Deployment acceptance
+
+`setup-linux.sh` does not enable cross-origin access on the Resolver and
+regenerates its managed VirtualHost on rerun. Do not rely on hand edits to that
+file. Use operator-managed deployment configuration to allow only the actual
+Lab HTTPS origin on Resolver L2 responses. After a rerun, confirm their
+`Access-Control-Allow-Origin` still matches that origin.
+
+Before public rollout, use a real browser and inspect its network log:
+
+1. With independent trust settings and a dedicated signed Anchor, `statement-only` is `VERIFIED`.
+2. If `l1-bound` cannot observe the original 303 Location, it stays `UNVERIFIED` without falling back.
+3. Without operator configuration, it stays `UNVERIFIED` and makes no Resolver requests.
+4. No case fetches AR-XML or invokes a Capability; the existing L1 temperature display still works.
+
+Normal `pnpm test` skips the two live cases when the isolated HTTPS configuration
+is absent. The Linux CI job requires them. The signed CI statement uses a
+test-only URL unrelated to any physical device; it does not authenticate a
+device or verify a Description.
